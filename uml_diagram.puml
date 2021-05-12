@@ -1,0 +1,35 @@
+@startuml
+
+Position -> Request : afsasfasdf
+
+
+
+class Main {
+
+
+}
+
+class Position {
+    Position
+    --
+    
+}
+
+class Request {
+
+}
+
+class Agent {
+
+}
+
+class SensorNode {
+
+}
+
+class Network {
+
+}
+
+
+@enduml
