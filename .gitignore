@@ -1,0 +1,16 @@
+# Compiled Java files
+*.class
+*.jar
+
+# Settings for IntelliJ
+*.iml
+.idea
+
+# Common directories for build output
+bin
+out
+target
+build
+
+# Apple files
+.DS_Store
