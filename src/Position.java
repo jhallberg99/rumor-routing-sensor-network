@@ -116,7 +116,7 @@ public class Position {
      */
     public Position getPosToSouthWest() {
 
-        return new Position(x + 10, y - 10);
+        return new Position(x + 10, y + 10);
     }
 
     /**
