@@ -36,6 +36,9 @@ public class Network {
             }
             System.out.println();
         }
+
+        // TODO: Assign neighbours to nodes.
+
         reader.close();
     }
 
