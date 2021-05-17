@@ -1,2 +1,99 @@
+import java.io.BufferedReader;
+import java.io.IOException;
+import java.util.*;
+import java.lang.Math;
+
+
 public class Network {
+    ArrayList<ArrayList<SensorNode>> networkData = new ArrayList<>();
+    int eventCounter = 0;
+    int timeStep = 0;
+
+    public Network(java.io.Reader fileReader) throws IOException {
+        BufferedReader reader;
+
+        reader = new BufferedReader(fileReader);
+        String line = reader.readLine();
+        // Get the network dimension
+        int size = (int)Math.sqrt(Integer.parseInt(line));
+        ArrayList<Position> requestNodes = assignRequestNodes(size);
+
+        // Read node coordinates from file to the networkData ArrayList.
+        for (int i = 0; i < size; i++) {
+            networkData.add(new ArrayList<>());
+            for(int j = 0; j < size; j++) {
+                // read next line
+                line = reader.readLine();
+
+                Position position = getPosition(line);
+
+                Boolean isRequestNode = false;
+                if(requestNodes.contains(position)) {
+                    isRequestNode = true;
+                }
+                SensorNode sensorNode = new SensorNode(position, isRequestNode);
+                networkData.get(i).add(sensorNode);
+            }
+            System.out.println();
+        }
+        reader.close();
+    }
+
+    public void step() {
+        for (int i = 0; i < networkData.size(); i++) {
+            for (int j = 0; j < networkData.get(i).size(); j++) {
+                if(detectEvent()) {
+                    eventCounter++;
+                    networkData.get(i).get(j).addEvent(eventCounter);
+                }
+                networkData.get(i).get(j).update();
+            }
+        }
+    }
+
+    private boolean detectEvent() {
+        boolean event = false;
+        Random rand = new Random();
+        int number = (rand.nextInt(10000));
+        if(number == 420) {
+            event = true;
+        }
+        return event;
+    }
+
+    /**
+     * getRequestNodes generates 4 random positions
+     * @param size
+     * @return list of positions
+     */
+    private ArrayList<Position> assignRequestNodes(int size) {
+        ArrayList<Position> requestNodes = new ArrayList<>();
+        Random rand = new Random();
+        while(requestNodes.size() <= 4) {
+            int randomX = (rand.nextInt(size)*10);
+            int randomY = (rand.nextInt(size)*10);
+            Position position = new Position(randomX, randomY);
+            if(!requestNodes.contains(position)) {
+                requestNodes.add(position);
+            }
+        }
+        return requestNodes;
+    }
+
+
+    private Position getPosition(String line) {
+        String[] arrOfStr = line.split(",", 2);
+
+        int x = Integer.parseInt(arrOfStr[0]);
+        int y = Integer.parseInt(arrOfStr[1]);
+
+        return new Position(x, y);
+    }
+
+    public int getEventID() {
+        Random rand = new Random();
+        return (rand.nextInt(eventCounter));
+    }
+
+
 }
