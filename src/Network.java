@@ -37,7 +37,6 @@ public class Network {
             System.out.println();
         }
 
-        // TODO: Assign neighbours to nodes.
         // Loop trough all sensor nodes and get their neighbours
         for(int row = 0; row < networkData.size(); row++) {
             for(int col = 0; col < networkData.get(row).size(); col++) {

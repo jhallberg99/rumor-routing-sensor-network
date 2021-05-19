@@ -1,14 +1,14 @@
 import java.util.*;
 
 public class SensorNode {
-    Position position;
-    ArrayList<SensorNode> neighbours= new ArrayList<>();
-    PriorityQueue<Message> queue = new PriorityQueue<>();
-    PriorityQueue<Message> tempQueue = new PriorityQueue<>();
-    ArrayList<EventInfo> routingTable = new ArrayList<>();
-    boolean isRequestNode;
-    int timeStep = 0;
-    int requestLifetime;
+    private Position position;
+    private ArrayList<SensorNode> neighbours= new ArrayList<>();
+    private PriorityQueue<Message> queue = new PriorityQueue<>();
+    private PriorityQueue<Message> tempQueue = new PriorityQueue<>();
+    private ArrayList<EventInfo> routingTable = new ArrayList<>();
+    private boolean isRequestNode;
+    private int timeStep = 0;
+    private int requestLifetime;
 
     public SensorNode(Position position, boolean isRequestNode){
         this.position = position;
@@ -19,4 +19,18 @@ public class SensorNode {
         this.neighbours = neighbours;
     }
 
+    public void addEvent(int eventID){
+        int distance = 0;
+        EventInfo eventInfo = new EventInfo(eventID, timeStep, position, distance, this);
+        routingTable.add(eventInfo);
+    }
+
+    public void update(){
+    }
+
+    public void sendRequest(int eventID){
+    }
+
+    //TODO: implement update
+    //TODO: implement sendRequest
 }
