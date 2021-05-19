@@ -18,7 +18,7 @@ public class Network {
         int size = (int)Math.sqrt(Integer.parseInt(line));
         ArrayList<Position> requestNodes = assignRequestNodes(size);
 
-        // Read node coordinates from file to the networkData ArrayList.
+        // Read node coordinates from file to the networkData ArrayList
         for (int i = 0; i < size; i++) {
             networkData.add(new ArrayList<>());
             for(int j = 0; j < size; j++) {
@@ -38,6 +38,13 @@ public class Network {
         }
 
         // TODO: Assign neighbours to nodes.
+        // Loop trough all sensor nodes and get their neighbours
+        for(int row = 0; row < networkData.size(); row++) {
+            for(int col = 0; col < networkData.get(row).size(); col++) {
+                // Get neighbours for a specific node
+                networkData.get(row).get(col).addNeighbours(getNeighbours(row, col));
+            }
+        }
 
         reader.close();
     }
@@ -47,9 +54,9 @@ public class Network {
             for (int j = 0; j < networkData.get(i).size(); j++) {
                 if(detectEvent()) {
                     eventCounter++;
-                    networkData.get(i).get(j).addEvent(eventCounter);
+                    //networkData.get(i).get(j).addEvent(eventCounter);
                 }
-                networkData.get(i).get(j).update();
+                //networkData.get(i).get(j).update();
             }
         }
     }
@@ -99,4 +106,21 @@ public class Network {
     }
 
 
+    private ArrayList<SensorNode> getNeighbours(int row, int col) {
+        ArrayList<SensorNode> neighbours = new ArrayList<>();
+
+        for(int currentRow = row - 1; currentRow <= row + 1; currentRow++) {
+            for(int currentCol = col - 1; currentCol <= col + 1; currentCol++) {
+                if(currentRow != row || currentCol != col) {
+                    try {
+                        neighbours.add(networkData.get(currentRow).get(currentCol));
+                    }
+                    catch(IndexOutOfBoundsException e) {
+                        continue;
+                    }
+                }
+            }
+        }
+        return neighbours;
+    }
 }
