@@ -16,7 +16,15 @@ public class Request extends Message{
         isAnswer = answer;
     }
 
+    public boolean getAnswerStatus(){
+        return isAnswer;
+    }
+
     public void setEventInfo(EventInfo eventInfo) {
         this.eventInfo = eventInfo;
+    }
+
+    public SensorNode getPreviousNode() {
+        return visitedNodes.pop();
     }
 }

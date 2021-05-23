@@ -8,4 +8,8 @@ public class Message {
         this.lifetime = lifetime;
         visitedNodes.push(node);
     }
+
+    public Stack<SensorNode> getVisitedNodes() {
+        return visitedNodes;
+    }
 }

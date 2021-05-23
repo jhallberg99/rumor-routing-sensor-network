@@ -53,9 +53,9 @@ public class Network {
             for (int j = 0; j < networkData.get(i).size(); j++) {
                 if(detectEvent()) {
                     eventCounter++;
-                    //networkData.get(i).get(j).addEvent(eventCounter);
+                    networkData.get(i).get(j).addEvent(eventCounter);
                 }
-                //networkData.get(i).get(j).update();
+                networkData.get(i).get(j).update();
             }
         }
     }
