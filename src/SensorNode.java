@@ -9,7 +9,7 @@ public class SensorNode {
     private ArrayList<EventInfo> routingTable = new ArrayList<>();
     private boolean isRequestNode;
     private int timeStep = 0;
-    private int requestAnswerWaitingTime;
+    private int requestAnswerWaitingTime = -1;
     private int prevRequestedID;
     private boolean secondRequestSent = false;
 
@@ -93,6 +93,7 @@ public class SensorNode {
         Collections.shuffle(neighbours);
         int i = 0;
         while (i < neighbours.size() && !moved) {
+
             if (!Objects.requireNonNull(message).getVisitedNodes().contains(neighbours.get(i))) {
                 neighbours.get(i).addMessageToQueue(message);
                 moved = true;

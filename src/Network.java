@@ -56,6 +56,7 @@ public class Network {
                     networkData.get(i).get(j).addEvent(eventCounter);
                 }
                 networkData.get(i).get(j).update();
+                timeStep++;
             }
         }
     }
