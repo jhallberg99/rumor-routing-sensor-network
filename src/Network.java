@@ -16,7 +16,7 @@ public class Network {
         String line = reader.readLine();
         // Get the network dimension
         int size = (int)Math.sqrt(Integer.parseInt(line));
-        ArrayList<Position> requestNodes = assignRequestNodes(size);
+        ArrayList<Position> requestPositions = assignRequestPositions(size);
 
         // Read node coordinates from file to the networkData ArrayList
         for (int i = 0; i < size; i++) {
@@ -27,11 +27,11 @@ public class Network {
 
                 Position position = getPosition(line);
 
-                Boolean isRequestNode = false;
-                if(requestNodes.contains(position)) {
+                boolean isRequestNode = false;
+                if(requestPositions.contains(position)) {
                     isRequestNode = true;
                 }
-                SensorNode sensorNode = new SensorNode(position, isRequestNode);
+                SensorNode sensorNode = new SensorNode(position, isRequestNode, this);
                 networkData.get(i).add(sensorNode);
             }
             System.out.println();
@@ -71,22 +71,22 @@ public class Network {
     }
 
     /**
-     * getRequestNodes generates 4 random positions
+     * assignRequestPositions generates 4 random positions
      * @param size
      * @return list of positions
      */
-    private ArrayList<Position> assignRequestNodes(int size) {
-        ArrayList<Position> requestNodes = new ArrayList<>();
+    private ArrayList<Position> assignRequestPositions(int size) {
+        ArrayList<Position> requestPositions = new ArrayList<>();
         Random rand = new Random();
-        while(requestNodes.size() <= 4) {
+        while(requestPositions.size() <= 4) {
             int randomX = (rand.nextInt(size)*10);
             int randomY = (rand.nextInt(size)*10);
             Position position = new Position(randomX, randomY);
-            if(!requestNodes.contains(position)) {
-                requestNodes.add(position);
+            if(!requestPositions.contains(position)) {
+                requestPositions.add(position);
             }
         }
-        return requestNodes;
+        return requestPositions;
     }
 
 
