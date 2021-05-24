@@ -26,7 +26,7 @@ public class Agent extends Message {
                 }
             }
             if(!duplicateFound){
-                routingTable.add(nodeEventInfo);
+                this.routingTable.add(nodeEventInfo);
             }
         }
 
