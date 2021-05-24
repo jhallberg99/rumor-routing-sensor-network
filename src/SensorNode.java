@@ -63,7 +63,7 @@ public class SensorNode {
         fillQueue();
 
         // Send out a random request every 400th time step
-        if(timeStep%400 == 0 && isRequestNode) {
+        if(network.getTimeStep()%400 == 0 && isRequestNode) {
             sendRequest();
             requestAnswerWaitingTime = 8*45;
             secondRequestSent = false;

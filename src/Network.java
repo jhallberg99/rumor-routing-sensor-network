@@ -5,6 +5,7 @@ import java.lang.Math;
 
 
 public class Network {
+
     ArrayList<ArrayList<SensorNode>> networkData = new ArrayList<>();
     int eventCounter = 0;
     int timeStep = 0;
@@ -51,14 +52,15 @@ public class Network {
     public void step() {
         for (int i = 0; i < networkData.size(); i++) {
             for (int j = 0; j < networkData.get(i).size(); j++) {
+
                 if(detectEvent()) {
                     eventCounter++;
                     networkData.get(i).get(j).addEvent(eventCounter);
                 }
                 networkData.get(i).get(j).update();
-                timeStep++;
             }
         }
+        timeStep++;
     }
 
     private boolean detectEvent() {
@@ -127,5 +129,8 @@ public class Network {
             }
         }
         return neighbours;
+    }
+    public int getTimeStep() {
+        return timeStep;
     }
 }
