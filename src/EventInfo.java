@@ -1,7 +1,3 @@
-/**
- * Class file for EventInfo
- */
-
 public class EventInfo {
     private int eventID;
     private int timeStep;

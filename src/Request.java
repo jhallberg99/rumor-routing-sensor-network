@@ -3,27 +3,59 @@ public class Request extends Message{
     private boolean isAnswer = false;
     private EventInfo eventInfo;
 
+    /**
+     * Constructor for request
+     *
+     * @param lifetime int: lifetime for request to be set
+     * @param node SensorNode: node to send request from
+     * @param eventID int: EventID to be requested
+     */
     public Request(int lifetime, SensorNode node, int eventID) {
         super(lifetime, node);
         this.eventID = eventID;
     }
 
+    /**
+     * Gets the EventID to be requested
+     *
+     * @return int: ID for event
+     */
     public int getEventID() {
         return eventID;
     }
 
+    /**
+     * Sets answer to the given parameter
+     *
+     * @param answer: boolean, set the answer
+     */
     public void setIsAnswer(boolean answer) {
         isAnswer = answer;
     }
 
+    /**
+     * Gets the current answer status
+     *
+     * @return boolean: gets the answer status
+     */
     public boolean getAnswerStatus(){
         return isAnswer;
     }
 
+    /**
+     * Sets the EventInfo
+     *
+     * @param eventInfo EventInfo: event info to be set
+     */
     public void setEventInfo(EventInfo eventInfo) {
         this.eventInfo = eventInfo;
     }
 
+    /**
+     * Returns the previous visited node
+     *
+     * @return SensorNode: previous vistited node
+     */
     public SensorNode getPreviousNode() {
         return visitedNodes.pop();
     }
