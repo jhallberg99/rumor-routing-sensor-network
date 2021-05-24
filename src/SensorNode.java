@@ -8,7 +8,6 @@ public class SensorNode {
     private PriorityQueue<Message> tempQueue = new PriorityQueue<>();
     private ArrayList<EventInfo> routingTable = new ArrayList<>();
     private boolean isRequestNode;
-    private int timeStep = 0;
     private int requestAnswerWaitingTime = -1;
     private int prevRequestedID;
     private boolean secondRequestSent = false;
@@ -25,7 +24,7 @@ public class SensorNode {
 
     public void addEvent(int eventID){
         int distance = 0;
-        EventInfo eventInfo = new EventInfo(eventID, timeStep, position, distance, this);
+        EventInfo eventInfo = new EventInfo(eventID, network.getTimeStep(), position, distance, this);
         routingTable.add(eventInfo);
 
         Random rand = new Random();
