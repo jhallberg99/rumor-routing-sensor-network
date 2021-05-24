@@ -44,6 +44,9 @@ public class SensorNode {
             }
             else if (message instanceof Request) {
                 if (((Request) message).getAnswerStatus()) {
+                    if(((Request) message).visitedNodes.isEmpty()) {
+                        printAnswer(((Request) message).getEventInfo());
+                    }
                     ((Request) message).getPreviousNode().addMessageToQueue(message);
                     moved = true;
                 } else {
@@ -125,6 +128,7 @@ public class SensorNode {
             if (routingTable.get(i).getEventID() == ((Request) Objects.requireNonNull(message)).getEventID()) {
                 if (routingTable.get(i).getDistance() == 0) {
                     ((Request) message).setIsAnswer(true);
+                    ((Request) message).setEventInfo(routingTable.get(i));
                     ((Request) message).getPreviousNode().addMessageToQueue(message);
                 } else {
                     if (message.getLifetime() != 0) {
@@ -138,5 +142,12 @@ public class SensorNode {
             }
         }
         return false;
+    }
+
+    private void printAnswer(EventInfo eventInfo) {
+        System.out.print("Event info - Position: ("+eventInfo.getPosition().getX()+", "+
+                eventInfo.getPosition().getY()+") ");
+        System.out.print("Time step: "+eventInfo.getCreationTimeStep());
+        System.out.println(" ID: "+eventInfo.getEventID());
     }
 }

@@ -4,7 +4,7 @@
 
 public class EventInfo {
     private int eventID;
-    private int timeStep;
+    private int creationTimeStep;
     private Position position;
     private int distance;
     private SensorNode direction;
@@ -13,14 +13,14 @@ public class EventInfo {
      * Constructor for EventInfo
      *
      * @param eventID int: EventID number
-     * @param timeStep int: time stepped for sensor node to reach event
+     * @param creationTimeStep int: time stepped for sensor node to reach event
      * @param position Position: position of Event
      * @param distance int: distance from Event
      * @param direction SensorNode: path to Event
      */
-    public EventInfo(int eventID, int timeStep, Position position, int distance, SensorNode direction){
+    public EventInfo(int eventID, int creationTimeStep, Position position, int distance, SensorNode direction){
         this.eventID = eventID;
-        this.timeStep = timeStep;
+        this.creationTimeStep = creationTimeStep;
         this.position = position;
         this.distance = distance;
         this.direction = direction;
@@ -40,8 +40,8 @@ public class EventInfo {
      *
      * @return int: times stepped to reach event
      */
-    public int getTimeStep(){
-        return timeStep;
+    public int getCreationTimeStep(){
+        return creationTimeStep;
     }
 
     /**

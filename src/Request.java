@@ -27,4 +27,8 @@ public class Request extends Message{
     public SensorNode getPreviousNode() {
         return visitedNodes.pop();
     }
+
+    public EventInfo getEventInfo() {
+        return eventInfo;
+    }
 }
