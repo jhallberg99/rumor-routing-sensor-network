@@ -34,7 +34,7 @@ public class Network {
                 SensorNode sensorNode = new SensorNode(position, isRequestNode, this);
                 networkData.get(i).add(sensorNode);
             }
-            System.out.println();
+            //System.out.println();
         }
 
         // Loop trough all sensor nodes and get their neighbours
@@ -100,8 +100,13 @@ public class Network {
     }
 
     public int getEventID() {
-        Random rand = new Random();
-        return (rand.nextInt(eventCounter));
+        if(eventCounter == 0) {
+            return 0;
+        }
+        else {
+            Random rand = new Random();
+            return (rand.nextInt(eventCounter));
+        }
     }
 
 

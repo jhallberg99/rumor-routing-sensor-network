@@ -15,6 +15,10 @@ public class Main {
             Reader fileReader = new FileReader(args[0]);
             Network network = new Network(fileReader);
             fileReader.close();
+
+            for(int i = 0; i < 10000; i++) {
+                network.step();
+            }
         }
         catch (IOException e){
             System.out.println("File not found.");
