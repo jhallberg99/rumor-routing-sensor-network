@@ -12,4 +12,12 @@ public class Message {
     public Stack<SensorNode> getVisitedNodes() {
         return visitedNodes;
     }
+
+    public int getLifetime() {
+        return lifetime;
+    }
+
+    public void decrementLifetime() {
+        lifetime--;
+    }
 }
