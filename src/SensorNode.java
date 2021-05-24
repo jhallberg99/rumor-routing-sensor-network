@@ -4,8 +4,8 @@ public class SensorNode {
     private Network network;
     private Position position;
     private ArrayList<SensorNode> neighbours= new ArrayList<>();
-    private PriorityQueue<Message> queue = new PriorityQueue<>();
-    private PriorityQueue<Message> tempQueue = new PriorityQueue<>();
+    private ArrayList<Message> queue = new ArrayList<>();
+    private ArrayList<Message> tempQueue = new ArrayList<>();
     private ArrayList<EventInfo> routingTable = new ArrayList<>();
     private boolean isRequestNode;
     private int requestAnswerWaitingTime = -1;
@@ -37,7 +37,14 @@ public class SensorNode {
     public void update() {
         try {
             boolean moved = false;
-            Message message = queue.poll();
+            Message message = null;
+            try{
+                message = queue.remove(0);
+            }
+            catch (IndexOutOfBoundsException ignored) {
+                ; // Pass if queue is empty
+            }
+
             if (message instanceof Agent) {
                 synchronizeRoutingTables(message);
             }
@@ -45,9 +52,12 @@ public class SensorNode {
                 if (((Request) message).getAnswerStatus()) {
                     if(((Request) message).visitedNodes.isEmpty()) {
                         printAnswer(((Request) message).getEventInfo());
+                        message = null;
                     }
-                    ((Request) message).getPreviousNode().addMessageToQueue(message);
-                    moved = true;
+                    else {
+                        ((Request) message).getPreviousNode().addMessageToQueue(message);
+                        moved = true;
+                    }
                 } else {
                     moved = sendRequestTowardsEvent(message);
                 }
@@ -55,7 +65,7 @@ public class SensorNode {
             if (!moved) {
                 move(message);
             }
-        } catch(NullPointerException e) {
+        } catch(NullPointerException ignored) {
             ; // If queue is empty, pass
         }
 
@@ -109,7 +119,7 @@ public class SensorNode {
      */
     private void fillQueue() {
         while(!tempQueue.isEmpty()) {
-            queue.add(tempQueue.poll());
+            queue.add(tempQueue.remove(0));
         }
     }
 
