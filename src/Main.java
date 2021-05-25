@@ -2,7 +2,9 @@ import java.io.FileReader;
 import java.io.IOException;
 import java.io.Reader;
 
-
+/**
+ * Main class runs simulation
+ */
 public class Main {
 
     public static void main(String[] args) {
