@@ -3,13 +3,20 @@ import java.io.IOException;
 import java.util.*;
 import java.lang.Math;
 
-
+/**
+ * Network class builds network of sensor nodes
+ */
 public class Network {
 
     ArrayList<ArrayList<SensorNode>> networkData = new ArrayList<>();
     int eventCounter = 0;
     int timeStep = 0;
 
+    /**
+     * Network constructor creates nodes and assign them neighbours
+     * @param fileReader java.io.Reader: reads the node coordinates
+     * @throws IOException
+     */
     public Network(java.io.Reader fileReader) throws IOException {
         BufferedReader reader;
 
@@ -49,6 +56,9 @@ public class Network {
         reader.close();
     }
 
+    /**
+     * Simulates a time step
+     */
     public void step() {
         for (int i = 0; i < networkData.size(); i++) {
             for (int j = 0; j < networkData.get(i).size(); j++) {
@@ -63,6 +73,11 @@ public class Network {
         timeStep++;
     }
 
+    /**
+     * Determines if an even should be detected by
+     * generating a random number.
+     * @return true if random number is 420, false otherwise
+     */
     private boolean detectEvent() {
         boolean event = false;
         Random rand = new Random();
@@ -74,8 +89,8 @@ public class Network {
     }
 
     /**
-     * assignRequestPositions generates 4 random positions
-     * @param size
+     * Generates 4 random positions
+     * @param size int: diameters of the network
      * @return list of positions
      */
     private ArrayList<Position> assignRequestPositions(int size) {
@@ -92,7 +107,11 @@ public class Network {
         return requestPositions;
     }
 
-
+    /**
+     * Parse a string and retrieve x and y coordinates
+     * @param line String: string to inspect
+     * @return
+     */
     private Position getPosition(String line) {
         String[] arrOfStr = line.split(",", 2);
 
@@ -102,6 +121,10 @@ public class Network {
         return new Position(x, y);
     }
 
+    /**
+     * Picks a random ID from existing event IDs
+     * @return A random event ID
+     */
     public int getEventID() {
         if(eventCounter == 0) {
             return 0;
@@ -112,7 +135,12 @@ public class Network {
         }
     }
 
-
+    /**
+     *
+     * @param row int: the row to inspect
+     * @param col int: the column to inspect
+     * @return list of neighbors to a specific node
+     */
     private ArrayList<SensorNode> getNeighbours(int row, int col) {
         ArrayList<SensorNode> neighbours = new ArrayList<>();
 
@@ -130,6 +158,11 @@ public class Network {
         }
         return neighbours;
     }
+
+    /**
+     * Returns the current time step
+     * @return the time step
+     */
     public int getTimeStep() {
         return timeStep;
     }
