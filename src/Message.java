@@ -1,5 +1,8 @@
 import java.util.Stack;
 
+/**
+ * Message class stores lifetime and visited nodes
+ */
 public class Message {
     protected int lifetime;
     protected Stack<SensorNode> visitedNodes = new Stack<>();
@@ -40,6 +43,10 @@ public class Message {
         lifetime--;
     }
 
+    /**
+     * Adds visited nodes to stack
+     * @param sensorNode SensorNode: the sensor node to add
+     */
     public void addVisitedNode(SensorNode sensorNode) {
         visitedNodes.push(sensorNode);
     }
