@@ -4,7 +4,7 @@ public class Request extends Message{
     private EventInfo eventInfo;
 
     /**
-     * Constructor for request
+     * Constructor for Request
      *
      * @param lifetime int: lifetime for request to be set
      * @param node SensorNode: node to send request from
