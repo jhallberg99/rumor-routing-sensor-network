@@ -7,8 +7,8 @@ import java.lang.Math;
 public class Network {
 
     ArrayList<ArrayList<SensorNode>> networkData = new ArrayList<>();
-    int eventCounter = 0;
-    int timeStep = 0;
+    private int eventCounter = 0;
+    private int timeStep = 0;
 
     public Network(java.io.Reader fileReader) throws IOException {
         BufferedReader reader;
@@ -53,6 +53,7 @@ public class Network {
         for (int i = 0; i < networkData.size(); i++) {
             for (int j = 0; j < networkData.get(i).size(); j++) {
 
+
                 if(detectEvent()) {
                     eventCounter++;
                     networkData.get(i).get(j).addEvent(eventCounter);
@@ -67,6 +68,7 @@ public class Network {
         boolean event = false;
         Random rand = new Random();
         int number = (rand.nextInt(10000));
+
         if(number == 420) {
             event = true;
         }

@@ -1,5 +1,10 @@
 import java.util.*;
 
+/**
+ * SensorNode is a node represented as a position in the network that can
+ * interact with the messages.
+ */
+
 public class SensorNode {
     private Network network;
     private Position position;
@@ -12,16 +17,34 @@ public class SensorNode {
     private int prevRequestedID;
     private boolean secondRequestSent = false;
 
+    /**
+     * Constructor for SensorNode
+     *
+     * @param position Position: position where the SensorNode is to be set
+     * @param isRequestNode boolean: bool to se if the node should send requests
+     * @param network Network: the entire network
+     */
     public SensorNode(Position position, boolean isRequestNode, Network network) {
         this.position = position;
         this.isRequestNode = isRequestNode;
         this.network = network;
     }
 
+    /**
+     * Adds the a list of neighbours to the current nodes
+     *
+     * @param neighbours ArrayList<SensorNode>: list to be added
+     */
     public void addNeighbours(ArrayList<SensorNode> neighbours){
         this.neighbours = neighbours;
     }
 
+    /**
+     * Adds a new Event info to the routing table and
+     * creates a agent 50% of the time
+     *
+     * @param eventID int: Event ID to be added
+     */
     public void addEvent(int eventID){
         int distance = 0;
         EventInfo eventInfo = new EventInfo(eventID, network.getTimeStep(), position, distance, this);
@@ -34,6 +57,12 @@ public class SensorNode {
         }
     }
 
+    /**
+     * Checks if the message in the queue is either a agent or request message.
+     * If it is a agent it synchronizes the message.
+     * If it is a request it checks if it has reached the event otherwise it passes it to another node.
+     * In the end it sends a request every 400 step
+     */
     public void update() {
         try {
             boolean moved = false;
@@ -85,24 +114,33 @@ public class SensorNode {
         }
     }
 
-    public void addMessageToQueue(Message message){
+    /**
+     * Adds message to a temporary queue
+     *
+     * @param message Message: message to be added
+     */
+    public void addMessageToQueue(Message message) {
         tempQueue.add(message);
     }
 
+    /**
+     * Sends a request to a random neighbour after a random Event ID
+     */
     private void sendRequest() {
         move(new Request(45, this, network.getEventID()));
     }
 
     /**
+     * Moves the message to a random node that doesn't have the message and if it already has the message
+     * we just set this node as visited
      *
-     * @param message the message to move
+     * @param message Message: the message to move
      */
     private void move(Message message) {
         boolean moved = false;
         Collections.shuffle(neighbours);
         int i = 0;
         while (i < neighbours.size() && !moved) {
-
             if (!Objects.requireNonNull(message).getVisitedNodes().contains(neighbours.get(i))) {
                 message.addVisitedNode(this);
                 neighbours.get(i).addMessageToQueue(message);
@@ -120,11 +158,19 @@ public class SensorNode {
      * fillQueue fills the working queue with the temp queue.
      */
     private void fillQueue() {
+
         while(!tempQueue.isEmpty()) {
+
             queue.add(tempQueue.remove(0));
         }
     }
 
+    /**
+     * Synchronizes the routing table for the agent if the life time isn't 0,
+     * otherwise we set the message to null
+     *
+     * @param message Message: Message to synchronize
+     */
     private void synchronizeRoutingTables(Message message) {
         if (message.getLifetime() != 0) {
             message.decrementLifetime();
@@ -135,9 +181,17 @@ public class SensorNode {
         }
     }
 
+    /**
+     * Loops through routing table and checks for the given parameter and if the distance
+     * is 0 we set it to the answer else we decrement the life time and add it to the queue
+     *
+     * @param message Message: message to check
+     * @return boolean: Returns true if the event was found, otherwise false
+     */
     private boolean sendRequestTowardsEvent(Message message) {
         for (int i = 0; i < routingTable.size(); i++) {
             if (routingTable.get(i).getEventID() == ((Request) Objects.requireNonNull(message)).getEventID()) {
+
                 if (routingTable.get(i).getDistance() == 0) {
                     ((Request) message).setIsAnswer(true);
                     ((Request) message).setEventInfo(routingTable.get(i));
@@ -146,6 +200,7 @@ public class SensorNode {
                     if (message.getLifetime() != 0) {
                         message.decrementLifetime();
                         routingTable.get(i).getDirection().addMessageToQueue(message);
+
                     } else {
                         message = null;
                     }
@@ -156,6 +211,11 @@ public class SensorNode {
         return false;
     }
 
+    /**
+     * Prints EventInfo if the answer has been found
+     *
+     * @param eventInfo EventInfo: event info to be printed
+     */
     private void printAnswer(EventInfo eventInfo) {
         System.out.print("Event info - Position: ("+eventInfo.getPosition().getX()+", "+
                 eventInfo.getPosition().getY()+") ");
