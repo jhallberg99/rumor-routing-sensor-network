@@ -1,3 +1,6 @@
+/**
+ * EventInfo class stores the event info
+ */
 public class EventInfo {
     private int eventID;
     private int creationTimeStep;
@@ -67,10 +70,18 @@ public class EventInfo {
         return direction;
     }
 
+    /**
+     * Set the distance
+     * @param distance int: the distance to insert
+     */
     public void setDistance(int distance) {
         this.distance = distance;
     }
 
+    /**
+     * Set direction as the sensor node in that direction
+     * @param direction SensorNode: The sensor node
+     */
     public void setDirection(SensorNode direction) {
         this.direction = direction;
     }
