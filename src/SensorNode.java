@@ -104,12 +104,14 @@ public class SensorNode {
         while (i < neighbours.size() && !moved) {
 
             if (!Objects.requireNonNull(message).getVisitedNodes().contains(neighbours.get(i))) {
+                message.addVisitedNode(this);
                 neighbours.get(i).addMessageToQueue(message);
                 moved = true;
             }
             i++;
         }
         if (!moved) {
+            message.addVisitedNode(this);
             neighbours.get(0).addMessageToQueue(message);
         }
     }

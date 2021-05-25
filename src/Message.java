@@ -39,4 +39,8 @@ public class Message {
     public void decrementLifetime() {
         lifetime--;
     }
+
+    public void addVisitedNode(SensorNode sensorNode) {
+        visitedNodes.push(sensorNode);
+    }
 }

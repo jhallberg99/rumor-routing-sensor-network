@@ -66,4 +66,13 @@ public class EventInfo {
     public SensorNode getDirection(){
         return direction;
     }
+
+    public void setDistance(int distance) {
+        this.distance = distance;
+    }
+
+    public void setDirection(SensorNode direction) {
+        this.direction = direction;
+    }
+
 }
