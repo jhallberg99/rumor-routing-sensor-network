@@ -8,7 +8,7 @@ import java.lang.Math;
  */
 public class Network {
 
-    ArrayList<ArrayList<SensorNode>> networkData = new ArrayList<>();
+    ArrayList<SensorNode> networkData = new ArrayList<>();
     private int eventCounter = 0;
     private int timeStep = 0;
 
@@ -18,58 +18,39 @@ public class Network {
      * @throws IOException
      */
     public Network(java.io.Reader fileReader) throws IOException {
-        BufferedReader reader;
 
-        reader = new BufferedReader(fileReader);
+        BufferedReader reader = new BufferedReader(fileReader);
         String line = reader.readLine();
-        // Get the network dimension
-        int size = (int)Math.sqrt(Integer.parseInt(line));
-        ArrayList<Position> requestPositions = assignRequestPositions(size);
+        int numberOfNodes = Integer.parseInt(line);
 
         // Read node coordinates from file to the networkData ArrayList
-        for (int i = 0; i < size; i++) {
-            networkData.add(new ArrayList<>());
-            for(int j = 0; j < size; j++) {
-                // read next line
-                line = reader.readLine();
+        for (int i = 0; i < numberOfNodes; i++) {
 
-                Position position = getPosition(line);
-
-                boolean isRequestNode = false;
-                if(requestPositions.contains(position)) {
-                    isRequestNode = true;
-                }
-                SensorNode sensorNode = new SensorNode(position, isRequestNode, this);
-                networkData.get(i).add(sensorNode);
-            }
-            //System.out.println();
+            line = reader.readLine();
+            Position position = getPosition(line);
+            SensorNode sensorNode = new SensorNode(position, this);
+            networkData.add(sensorNode);
         }
+        reader.close();
 
         // Loop trough all sensor nodes and get their neighbours
-        for(int row = 0; row < networkData.size(); row++) {
-            for(int col = 0; col < networkData.get(row).size(); col++) {
-                // Get neighbours for a specific node
-                networkData.get(row).get(col).addNeighbours(getNeighbours(row, col));
-            }
+        for (int i = 0; i < networkData.size(); i++) {
+
+            networkData.get(i).addNeighbours(getNeighbours(networkData.get(i)));
         }
 
-        reader.close();
+        setRequestNodes();
     }
-
     /**
      * Simulates a time step
      */
     public void step() {
         for (int i = 0; i < networkData.size(); i++) {
-            for (int j = 0; j < networkData.get(i).size(); j++) {
-
-
-                if(detectEvent()) {
-                    eventCounter++;
-                    networkData.get(i).get(j).addEvent(eventCounter);
-                }
-                networkData.get(i).get(j).update();
+            if(detectEvent()) {
+                eventCounter++;
+                networkData.get(i).addEvent(eventCounter);
             }
+            networkData.get(i).update();
         }
         timeStep++;
     }
@@ -92,27 +73,21 @@ public class Network {
 
     /**
      * Generates 4 random positions
-     * @param size int: diameters of the network
-     * @return list of positions
      */
-    private ArrayList<Position> assignRequestPositions(int size) {
-        ArrayList<Position> requestPositions = new ArrayList<>();
-        Random rand = new Random();
-        while(requestPositions.size() <= 4) {
-            int randomX = (rand.nextInt(size)*10);
-            int randomY = (rand.nextInt(size)*10);
-            Position position = new Position(randomX, randomY);
-            if(!requestPositions.contains(position)) {
-                requestPositions.add(position);
-            }
+    private void setRequestNodes() {
+
+        Collections.shuffle(networkData);
+
+        for (int i = 0; i < 4; i++) {
+
+            networkData.get(i).setIsRequestNode();
         }
-        return requestPositions;
     }
 
     /**
      * Parse a string and retrieve x and y coordinates
      * @param line String: string to inspect
-     * @return
+     * @return Position: parsed position from text file
      */
     private Position getPosition(String line) {
         String[] arrOfStr = line.split(",", 2);
@@ -138,27 +113,32 @@ public class Network {
     }
 
     /**
-     *
-     * @param row int: the row to inspect
-     * @param col int: the column to inspect
+     * Gets the surrounding neighbours in a radius of 15 length units
+     * @param sensorNode SensorNode: the sensorNode to inspect
      * @return list of neighbors to a specific node
      */
-    private ArrayList<SensorNode> getNeighbours(int row, int col) {
+
+   public ArrayList<SensorNode> getNeighbours(SensorNode sensorNode) {
+
         ArrayList<SensorNode> neighbours = new ArrayList<>();
 
-        for(int currentRow = row - 1; currentRow <= row + 1; currentRow++) {
-            for(int currentCol = col - 1; currentCol <= col + 1; currentCol++) {
-                if(currentRow != row || currentCol != col) {
-                    try {
-                        neighbours.add(networkData.get(currentRow).get(currentCol));
-                    }
-                    catch(IndexOutOfBoundsException e) {
-                        continue;
-                    }
-                }
+        for (int i = 0; i < networkData.size(); i++) {
+
+            double distance = getDistance(networkData.get(i).getPosition(), sensorNode.getPosition());
+
+            if (distance <= 15) {
+
+                neighbours.add(networkData.get(i));
             }
         }
+
         return neighbours;
+    }
+
+    public double getDistance(Position positionPoint, Position positionNode) {
+
+        return Math.sqrt(Math.pow(positionPoint.getX() - positionNode.getX(), 2)
+                   + Math.pow(positionPoint.getY() - positionNode.getY(), 2));
     }
 
     /**

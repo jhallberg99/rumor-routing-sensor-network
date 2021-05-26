@@ -40,4 +40,10 @@ public class NetworkTest {
             network.step();
         }
     }
+    @Test
+    void distanceTest() {
+
+        double dist = network.getDistance(new Position(0,0), new Position(10,10));
+        System.out.println(dist);
+    }
 }

@@ -12,7 +12,7 @@ public class SensorNode {
     private ArrayList<Message> queue = new ArrayList<>();
     private ArrayList<Message> tempQueue = new ArrayList<>();
     private ArrayList<EventInfo> routingTable = new ArrayList<>();
-    private boolean isRequestNode;
+    private boolean isRequestNode = false;
     private int requestAnswerWaitingTime = -1;
     private int prevRequestedID;
     private boolean secondRequestSent = false;
@@ -21,12 +21,10 @@ public class SensorNode {
      * Constructor for SensorNode
      *
      * @param position Position: position where the SensorNode is to be set
-     * @param isRequestNode boolean: bool to se if the node should send requests
      * @param network Network: the entire network
      */
-    public SensorNode(Position position, boolean isRequestNode, Network network) {
+    public SensorNode(Position position, Network network) {
         this.position = position;
-        this.isRequestNode = isRequestNode;
         this.network = network;
     }
 
@@ -221,5 +219,19 @@ public class SensorNode {
                 eventInfo.getPosition().getY()+") ");
         System.out.print("Time step: "+eventInfo.getCreationTimeStep());
         System.out.println(" ID: "+eventInfo.getEventID());
+    }
+
+    /**
+     * Gets the position of the current node
+     *
+     * @return Position: current position
+     */
+    public Position getPosition() {
+        return position;
+    }
+
+    public void setIsRequestNode() {
+
+        isRequestNode = true;
     }
 }

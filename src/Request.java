@@ -1,4 +1,5 @@
-public class Request extends Message{
+public class Request extends Message {
+
     private int eventID;
     private boolean isAnswer = false;
     private EventInfo eventInfo;
