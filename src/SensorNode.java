@@ -100,14 +100,15 @@ public class SensorNode {
 
         // Send out a random request every 400th time step
         if(network.getTimeStep() != 0 && network.getTimeStep()%400 == 0 && isRequestNode) {
-            sendRequest();
+
+            sendRequest(false);
             requestAnswerWaitingTime = 8*45;
             secondRequestSent = false;
         }
         requestAnswerWaitingTime--;
         // Send out second request
         if(requestAnswerWaitingTime == 0 && !secondRequestSent) {
-            sendRequest();
+            sendRequest(true);
             secondRequestSent = true;
         }
     }
@@ -124,8 +125,14 @@ public class SensorNode {
     /**
      * Sends a request to a random neighbour after a random Event ID
      */
-    private void sendRequest() {
-        move(new Request(45, this, network.getEventID()));
+    private void sendRequest(boolean isSecondRequest) {
+        if (isSecondRequest) {
+            move(new Request(45, this, prevRequestedID));
+        } else {
+            int requestId = network.getEventID();
+            move(new Request(45, this, requestId));
+            prevRequestedID = requestId;
+        }
     }
 
     /**

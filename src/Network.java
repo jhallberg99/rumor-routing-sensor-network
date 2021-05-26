@@ -137,6 +137,13 @@ public class Network {
         return neighbours;
     }
 
+    /**
+     * Calculates distance between 2 positions using pythagoras theorem
+     *
+     * @param positionPoint Position: one of the positions to check
+     * @param positionNode Position: the other position to check
+     * @return double: the distance between the positions.
+     */
     public double getDistance(Position positionPoint, Position positionNode) {
 
         return Math.sqrt(Math.pow(positionPoint.getX() - positionNode.getX(), 2)
