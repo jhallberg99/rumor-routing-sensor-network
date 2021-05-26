@@ -7,7 +7,6 @@ import java.lang.Math;
  * Network class builds network of sensor nodes
  */
 public class Network {
-
     ArrayList<SensorNode> networkData = new ArrayList<>();
     private int eventCounter = 0;
     private int timeStep = 0;
@@ -123,7 +122,7 @@ public class Network {
      * @return list of neighbors to a specific node
      */
 
-   public ArrayList<SensorNode> getNeighbours(SensorNode sensorNode) {
+    public ArrayList<SensorNode> getNeighbours(SensorNode sensorNode) {
 
         ArrayList<SensorNode> neighbours = new ArrayList<>();
 
@@ -150,7 +149,7 @@ public class Network {
     public double getDistance(Position positionPoint, Position positionNode) {
 
         return Math.sqrt(Math.pow(positionPoint.getX() - positionNode.getX(), 2)
-                   + Math.pow(positionPoint.getY() - positionNode.getY(), 2));
+               + Math.pow(positionPoint.getY() - positionNode.getY(), 2));
     }
 
     /**

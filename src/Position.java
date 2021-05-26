@@ -5,7 +5,6 @@ import java.util.Objects;
  */
 
 public class Position {
-
     int x;
     int y;
 
