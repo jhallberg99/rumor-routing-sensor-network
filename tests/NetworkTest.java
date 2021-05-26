@@ -1,4 +1,6 @@
 import static org.junit.jupiter.api.Assertions.*;
+
+import org.junit.Assert;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 
@@ -44,6 +46,6 @@ public class NetworkTest {
     void distanceTest() {
 
         double dist = network.getDistance(new Position(0,0), new Position(10,10));
-        System.out.println(dist);
+        assertTrue(dist < 15);
     }
 }
