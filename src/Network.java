@@ -11,14 +11,16 @@ public class Network {
     ArrayList<SensorNode> networkData = new ArrayList<>();
     private int eventCounter = 0;
     private int timeStep = 0;
+    private int neighbourDistance;
 
     /**
      * Network constructor creates nodes and assign them neighbours
      * @param fileReader java.io.Reader: reads the node coordinates
      * @throws IOException
      */
-    public Network(java.io.Reader fileReader) throws IOException {
+    public Network(java.io.Reader fileReader, int neighbourDistance) throws IOException {
 
+        this.neighbourDistance = neighbourDistance;
         BufferedReader reader = new BufferedReader(fileReader);
         String line = reader.readLine();
         int numberOfNodes = Integer.parseInt(line);
@@ -126,7 +128,7 @@ public class Network {
 
             double distance = getDistance(networkData.get(i).getPosition(), sensorNode.getPosition());
 
-            if (distance <= 15 && networkData.get(i) != sensorNode) {
+            if (distance <= neighbourDistance && networkData.get(i) != sensorNode) {
 
                 neighbours.add(networkData.get(i));
             }

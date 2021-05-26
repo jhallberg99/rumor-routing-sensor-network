@@ -7,6 +7,11 @@ import java.io.Reader;
  */
 public class Main {
 
+    /**
+     * Starts the entire program
+     *
+     * @param args String[]: text file to be read
+     */
     public static void main(String[] args) {
         if(args.length < 1) {
             System.out.println("Wrong usage. Give file as argument.");
@@ -15,7 +20,7 @@ public class Main {
 
         try {
             Reader fileReader = new FileReader(args[0]);
-            Network network = new Network(fileReader);
+            Network network = new Network(fileReader, 15);
             fileReader.close();
 
             for(int i = 0; i < 10000; i++) {
@@ -23,7 +28,7 @@ public class Main {
                 // System.out.println(i);
             }
         }
-        catch (IOException e){
+        catch (IOException e) {
             System.out.println("File not found.");
         }
     }

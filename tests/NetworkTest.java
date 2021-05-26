@@ -26,7 +26,7 @@ public class NetworkTest {
 
         Reader reader = new StringReader(string);
         try {
-            network = new Network(reader);
+            network = new Network(reader, 15);
         } catch (IOException e) {
             e.printStackTrace();
         }

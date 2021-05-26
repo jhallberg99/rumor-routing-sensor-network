@@ -148,7 +148,12 @@ public class SensorNode {
         }
         if (!moved) {
             message.addVisitedNode(this);
-            neighbours.get(0).addMessageToQueue(message);
+            try {
+                neighbours.get(0).addMessageToQueue(message);
+            } catch (IndexOutOfBoundsException ignored) {
+                ; // Pass if error caught
+            }
+
         }
     }
 
@@ -215,6 +220,7 @@ public class SensorNode {
      * @param eventInfo EventInfo: event info to be printed
      */
     private void printAnswer(EventInfo eventInfo) {
+
         System.out.print("Event info - Position: ("+eventInfo.getPosition().getX()+", "+
                 eventInfo.getPosition().getY()+") ");
         System.out.print("Time step: "+eventInfo.getCreationTimeStep());

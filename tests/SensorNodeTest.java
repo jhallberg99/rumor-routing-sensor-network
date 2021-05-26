@@ -27,7 +27,7 @@ class SensorNodeTest {
 
         Reader reader = new StringReader(string);
         try {
-            network = new Network(reader);
+            network = new Network(reader, 5);
         } catch (IOException e) {
             e.printStackTrace();
         }
