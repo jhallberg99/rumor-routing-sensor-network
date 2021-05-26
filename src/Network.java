@@ -126,7 +126,7 @@ public class Network {
 
             double distance = getDistance(networkData.get(i).getPosition(), sensorNode.getPosition());
 
-            if (distance <= 15) {
+            if (distance <= 15 && networkData.get(i) == (sensorNode)) {
 
                 neighbours.add(networkData.get(i));
             }
