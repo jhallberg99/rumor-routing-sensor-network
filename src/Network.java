@@ -21,6 +21,7 @@ public class Network {
     public Network(java.io.Reader fileReader, int neighbourDistance) throws IOException {
 
         this.neighbourDistance = neighbourDistance;
+
         BufferedReader reader = new BufferedReader(fileReader);
         String line = reader.readLine();
         int numberOfNodes = Integer.parseInt(line);
@@ -46,15 +47,17 @@ public class Network {
     /**
      * Simulates a time step
      */
-    public void step() {
-        for (int i = 0; i < networkData.size(); i++) {
-            if(detectEvent()) {
-                eventCounter++;
-                networkData.get(i).addEvent(eventCounter);
+    public void simulate(int totalTimeSteps) {
+        for(int i = 0; i < totalTimeSteps; i++) {
+            for (int j = 0; j < networkData.size(); j++) {
+                if (detectEvent()) {
+                    eventCounter++;
+                    networkData.get(j).addEvent(eventCounter, 50);
+                }
+                networkData.get(j).update();
             }
-            networkData.get(i).update();
+            timeStep++;
         }
-        timeStep++;
     }
 
     /**

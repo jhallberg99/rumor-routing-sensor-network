@@ -23,10 +23,7 @@ public class Main {
             Network network = new Network(fileReader, 15);
             fileReader.close();
 
-            for(int i = 0; i < 10000; i++) {
-                network.step();
-                // System.out.println(i);
-            }
+            network.simulate(10000);
         }
         catch (IOException e) {
             System.out.println("File not found.");

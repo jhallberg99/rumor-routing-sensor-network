@@ -39,7 +39,7 @@ public class NetworkTest {
 
         for (int i = 0; i < 4; i++) {
             assertEquals(network.getTimeStep(), i);
-            network.step();
+            network.simulate(1000);
         }
     }
     @Test

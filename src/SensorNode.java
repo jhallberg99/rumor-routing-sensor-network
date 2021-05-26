@@ -42,15 +42,17 @@ public class SensorNode {
      * creates a agent 50% of the time
      *
      * @param eventID int: Event ID to be added
+     * @param probability int: Number used as probability
+     * percentage eg. 50 for 50%
      */
-    public void addEvent(int eventID){
+    public void addEvent(int eventID, int probability){
         int distance = 0;
         EventInfo eventInfo = new EventInfo(eventID, network.getTimeStep(), position, distance, this);
         routingTable.add(eventInfo);
 
         Random rand = new Random();
-        int number = (rand.nextInt(2));
-        if(number == 0){
+        int number = (rand.nextInt(100)) + 1;
+        if(number <= probability){
             tempQueue.add(new Agent(50, this, eventInfo));
         }
     }
