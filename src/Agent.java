@@ -3,6 +3,7 @@ import java.util.ArrayList;
 /**
  * Agent class extends Message. Moves around through different nodes
  * spreading information of events.
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 public class Agent extends Message {
     private ArrayList<EventInfo> routingTable = new ArrayList<>();

@@ -1,6 +1,7 @@
 /**
  * Request class extends Message. Moves around through different nodes
  * searching for a specific event.
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 public class Request extends Message {
     private int eventID;

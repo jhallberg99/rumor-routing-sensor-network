@@ -2,6 +2,7 @@ import java.util.Stack;
 
 /**
  * Message class stores lifetime and visited nodes.
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 public class Message {
     protected int lifetime;

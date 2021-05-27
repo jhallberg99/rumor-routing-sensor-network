@@ -2,6 +2,7 @@ import java.util.Objects;
 
 /**
  * Position class containing an x and y coordinate.
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 
 public class Position {

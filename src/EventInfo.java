@@ -1,5 +1,6 @@
 /**
  * EventInfo class stores the necessary information regarding the event.
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 public class EventInfo {
     private int eventID;

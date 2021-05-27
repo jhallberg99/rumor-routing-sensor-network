@@ -4,6 +4,7 @@ import java.io.Reader;
 
 /**
  * Main class runs simulation
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 public class Main {
 

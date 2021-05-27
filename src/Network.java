@@ -5,6 +5,7 @@ import java.lang.Math;
 
 /**
  * Network class builds network of sensor nodes.
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 public class Network {
     ArrayList<SensorNode> networkData = new ArrayList<>();

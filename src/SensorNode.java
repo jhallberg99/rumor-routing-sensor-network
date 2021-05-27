@@ -3,6 +3,7 @@ import java.util.*;
 /**
  * SensorNode class is a node represented as a position in the network that can
  * interact with the messages and the network.
+ * @author Jacob Hållberg (ens19jbg), Filip Naudot (ens19fpt), Mattias Hallberg (c19mhg)
  */
 
 public class SensorNode {
