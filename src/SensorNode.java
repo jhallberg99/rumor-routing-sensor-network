@@ -249,7 +249,6 @@ public class SensorNode {
      * Sets the current node to be a request node
      */
     public void setIsRequestNode() {
-
         isRequestNode = true;
     }
 }
