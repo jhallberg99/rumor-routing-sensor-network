@@ -4,7 +4,7 @@ import java.util.*;
 import java.lang.Math;
 
 /**
- * Network class builds network of sensor nodes
+ * Network class builds network of sensor nodes.
  */
 public class Network {
     ArrayList<SensorNode> networkData = new ArrayList<>();
@@ -13,7 +13,8 @@ public class Network {
     private int neighbourDistance;
 
     /**
-     * Network constructor creates nodes and assign them neighbours
+     * Network constructor creates nodes and assigns them neighbours
+     *
      * @param fileReader java.io.Reader: reads the node coordinates
      * @throws IOException
      */
@@ -25,7 +26,7 @@ public class Network {
         String line = reader.readLine();
         int numberOfNodes = Integer.parseInt(line);
 
-        // Read node coordinates from file to the networkData ArrayList
+        // Read node coordinates from the file to the networkData ArrayList
         for (int i = 0; i < numberOfNodes; i++) {
 
             line = reader.readLine();
@@ -44,7 +45,7 @@ public class Network {
         setRequestNodes();
     }
     /**
-     * Simulates a time step
+     * Simulates a time step for all nodes in the network
      */
     public void simulate(int totalTimeSteps) {
         for(int i = 0; i < totalTimeSteps; i++) {
@@ -60,9 +61,10 @@ public class Network {
     }
 
     /**
-     * Determines if an even should be detected by
-     * generating a random number.
-     * @return true if random number is 420, false otherwise
+     * Determines if an even should be detected with a probability of 0.01%
+     *
+     * @return boolean: true if the randomized number between 0 and 99 999 is equal to
+     * a pre-selected number, false otherwise
      */
     private boolean detectEvent() {
         boolean event = false;
@@ -76,7 +78,7 @@ public class Network {
     }
 
     /**
-     * Generates 4 random positions
+     * Generates 4 random positions within the network
      */
     private void setRequestNodes() {
 
@@ -90,6 +92,7 @@ public class Network {
 
     /**
      * Parse a string and retrieve x and y coordinates
+     *
      * @param line String: string to inspect
      * @return Position: parsed position from text file
      */
@@ -104,7 +107,8 @@ public class Network {
 
     /**
      * Picks a random ID from existing event IDs
-     * @return A random event ID
+     *
+     * @return int: A random event ID
      */
     public int getEventID() {
         if(eventCounter == 0) {
@@ -117,11 +121,11 @@ public class Network {
     }
 
     /**
-     * Gets the surrounding neighbours in a radius of 15 length units
+     * Gets the surrounding neighbours in a radius within the neighbourDistance.
+     *
      * @param sensorNode SensorNode: the sensorNode to inspect
-     * @return list of neighbors to a specific node
+     * @return ArrayList: list of neighbor sensorNodes to the given node
      */
-
     public ArrayList<SensorNode> getNeighbours(SensorNode sensorNode) {
 
         ArrayList<SensorNode> neighbours = new ArrayList<>();
@@ -140,7 +144,7 @@ public class Network {
     }
 
     /**
-     * Calculates distance between 2 positions using pythagoras theorem
+     * Calculates the distance between 2 positions using pythagoras theorem
      *
      * @param positionPoint Position: one of the positions to check
      * @param positionNode Position: the other position to check
@@ -154,7 +158,8 @@ public class Network {
 
     /**
      * Returns the current time step
-     * @return the time step
+     *
+     * @return int: the time step
      */
     public int getTimeStep() {
         return timeStep;

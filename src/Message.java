@@ -1,14 +1,14 @@
 import java.util.Stack;
 
 /**
- * Message class stores lifetime and visited nodes
+ * Message class stores lifetime and visited nodes.
  */
 public class Message {
     protected int lifetime;
     protected Stack<SensorNode> visitedNodes = new Stack<>();
 
     /**
-     * Constructor for message
+     * Constructor for message.
      *
      * @param lifetime int: sets how long the message should live
      * @param node SensorNode: sensor node which the message starts in
@@ -19,32 +19,33 @@ public class Message {
     }
 
     /**
-     * Returns a stack of all the nodes that has been visited by the message
+     * Returns a stack of all the nodes that has been visited by the message.
      *
-     * @return Stack<SensorNode>: stack of visited nodes
+     * @return Stack: stack of visited nodes
      */
     public Stack<SensorNode> getVisitedNodes() {
         return visitedNodes;
     }
 
     /**
-     * Gets the current life time of the message
+     * Gets the current lifetime of the message.
      *
-     * @return int: current life time
+     * @return int: current lifetime
      */
     public int getLifetime() {
         return lifetime;
     }
 
     /**
-     * Decrements the life time of the message
+     * Decrements the lifetime of the message.
      */
     public void decrementLifetime() {
         lifetime--;
     }
 
     /**
-     * Adds visited nodes to stack
+     * Adds visited nodes to stack.
+     *
      * @param sensorNode SensorNode: the sensor node to add
      */
     public void addVisitedNode(SensorNode sensorNode) {

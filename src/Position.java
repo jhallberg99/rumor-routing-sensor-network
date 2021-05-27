@@ -1,7 +1,7 @@
 import java.util.Objects;
 
 /**
- * Class for position
+ * Position class containing an x and y coordinate.
  */
 
 public class Position {
@@ -11,8 +11,8 @@ public class Position {
     /**
      * Constructor for position.
      *
-     * @param x int, sets given x
-     * @param y int, sets given y
+     * @param x int: sets given x
+     * @param y int: sets given y
      */
     public Position(int x, int y)  {
 
@@ -21,28 +21,28 @@ public class Position {
     }
 
     /**
-     * Gets the x-coordinate
+     * Gets the x-coordinate.
      *
-     * @return int, current x
+     * @return int: x-coordinate
      */
     public int getX() {
         return x;
     }
 
     /**
-     * Gets the y-coordinate
+     * Gets the y-coordinate.
      *
-     * @return int, current y
+     * @return int: y-coordinate
      */
     public int getY() {
         return y;
     }
 
     /**
-     * Checks if one position is equal to another position
+     * Checks if one position is equal to another position.
      *
-     * @param o Object, position to be checked
-     * @return boolean, true if they are equal otherwise false
+     * @param o Object: position to be checked
+     * @return boolean: true if they are equal otherwise false
      */
     @Override
     public boolean equals(Object o) {
@@ -52,6 +52,11 @@ public class Position {
         return x == position.x &&
                 y == position.y;
     }
+
+    /**
+     * Returns an integer which is always the same for equivalent Positions.
+     * @return int: hash-value of the Position
+     */
     @Override
     public int hashCode() {
         return Objects.hash(x, y);

@@ -8,7 +8,8 @@ public class Agent extends Message {
     private ArrayList<EventInfo> routingTable = new ArrayList<>();
 
     /**
-     * Constructor for Agent
+     * Constructor for Agent.
+     *
      * @param lifetime
      * @param node
      * @param eventInfo
@@ -20,7 +21,8 @@ public class Agent extends Message {
 
     /**
      * Synchronizes the routing tables of the agent and the current sensor node
-     * to contain all the current updated event information
+     * to contain all the current updated event information.
+     *
      * @param routingTable
      */
     public void synchronizeEventInfo(ArrayList<EventInfo> routingTable) {
@@ -69,7 +71,7 @@ public class Agent extends Message {
 
     /**
      * Adds one step to the distance and changes the direction to the current sensor node
-     * in each event info of the agent routing table
+     * in each event info of the agent routing table.
      */
     private void updateRoutingTable() {
         for(int i = 0; i < routingTable.size(); i++){
@@ -79,9 +81,10 @@ public class Agent extends Message {
     }
 
     /**
-     * Creates and returns a clone of an event info
+     * Creates and returns a clone of an event info.
+     *
      * @param originalEventInfo the event info to be cloned
-     * @return the clone of the event info
+     * @return EventInfo: the clone of the event info
      */
     private EventInfo cloneEventInfo(EventInfo originalEventInfo) {
         EventInfo newEventInfo = new EventInfo(
