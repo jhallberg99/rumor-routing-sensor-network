@@ -11,9 +11,10 @@ public class Agent extends Message {
     /**
      * Constructor for Agent.
      *
-     * @param lifetime
-     * @param node
-     * @param eventInfo
+     * @param lifetime int: lifetime of the agent
+     * @param node SensorNode: node at which the agent was created
+     * @param eventInfo EventInfo: the first event info to be added
+     *                  to the agent routing table
      */
     public Agent(int lifetime, SensorNode node, EventInfo eventInfo) {
         super(lifetime, node);
@@ -24,7 +25,7 @@ public class Agent extends Message {
      * Synchronizes the routing tables of the agent and the current sensor node
      * to contain all the current updated event information.
      *
-     * @param routingTable
+     * @param routingTable ArrayList: list of EventInfo to be synchronized
      */
     public void synchronizeEventInfo(ArrayList<EventInfo> routingTable) {
         boolean duplicateFound;

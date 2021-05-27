@@ -12,12 +12,14 @@ public class Network {
     private int eventCounter = 0;
     private int timeStep = 0;
     private int neighbourDistance;
+    private int probabilityOfAgent = 50;
 
     /**
-     * Network constructor creates nodes and assigns them neighbours
+     * Network constructor creates nodes and assigns them neighbours.
      *
      * @param fileReader java.io.Reader: reads the node coordinates
-     * @throws IOException
+     * @param neighbourDistance int: distance between neighbours
+     * @throws IOException if input file is incorrect
      */
     public Network(java.io.Reader fileReader, int neighbourDistance) throws IOException {
 
@@ -45,15 +47,18 @@ public class Network {
 
         setRequestNodes();
     }
+
     /**
-     * Simulates a time step for all nodes in the network
+     * Simulates a time step for all nodes in the network.
+     *
+     * @param totalTimeSteps int: total time steps to simulate
      */
     public void simulate(int totalTimeSteps) {
         for(int i = 0; i < totalTimeSteps; i++) {
             for (int j = 0; j < networkData.size(); j++) {
                 if (detectEvent()) {
                     eventCounter++;
-                    networkData.get(j).addEvent(eventCounter, 50);
+                    networkData.get(j).addEvent(eventCounter, probabilityOfAgent);
                 }
                 networkData.get(j).update();
             }
@@ -62,7 +67,7 @@ public class Network {
     }
 
     /**
-     * Determines if an even should be detected with a probability of 0.01%
+     * Determines if an even should be detected with a probability of 0.01%.
      *
      * @return boolean: true if the randomized number between 0 and 99 999 is equal to
      * a pre-selected number, false otherwise
@@ -79,7 +84,7 @@ public class Network {
     }
 
     /**
-     * Generates 4 random positions within the network
+     * Generates 4 random positions within the network.
      */
     private void setRequestNodes() {
 
@@ -92,7 +97,7 @@ public class Network {
     }
 
     /**
-     * Parse a string and retrieve x and y coordinates
+     * Parse a string and retrieve x and y coordinates.
      *
      * @param line String: string to inspect
      * @return Position: parsed position from text file
@@ -107,7 +112,7 @@ public class Network {
     }
 
     /**
-     * Picks a random ID from existing event IDs
+     * Picks a random ID from existing event IDs.
      *
      * @return int: A random event ID
      */
@@ -145,7 +150,7 @@ public class Network {
     }
 
     /**
-     * Calculates the distance between 2 positions using pythagoras theorem
+     * Calculates the distance between 2 positions using pythagoras theorem.
      *
      * @param positionPoint Position: one of the positions to check
      * @param positionNode Position: the other position to check
@@ -158,7 +163,7 @@ public class Network {
     }
 
     /**
-     * Returns the current time step
+     * Returns the current time step.
      *
      * @return int: the time step
      */

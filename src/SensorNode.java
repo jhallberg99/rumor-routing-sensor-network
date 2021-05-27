@@ -17,6 +17,8 @@ public class SensorNode {
     private int requestAnswerWaitingTime = -1;
     private int prevRequestedID;
     private boolean secondRequestSent = false;
+    private int agentLifetime = 50;
+    private int requestLifetime = 45;
 
     /**
      * Constructor for SensorNode.
@@ -32,7 +34,7 @@ public class SensorNode {
     /**
      * Adds the a list of neighbours to the node.
      *
-     * @param neighbours ArrayList<SensorNode>: list to be added
+     * @param neighbours ArrayList: list of SensorNodes to be added
      */
     public void addNeighbours(ArrayList<SensorNode> neighbours){
         this.neighbours = neighbours;
@@ -54,7 +56,7 @@ public class SensorNode {
         Random rand = new Random();
         int number = (rand.nextInt(100)) + 1;
         if(number <= probability){
-            tempQueue.add(new Agent(50, this, eventInfo));
+            tempQueue.add(new Agent(agentLifetime, this, eventInfo));
         }
     }
 
@@ -105,7 +107,7 @@ public class SensorNode {
         if(network.getTimeStep() != 0 && network.getTimeStep()%400 == 0 && isRequestNode) {
 
             sendRequest(false);
-            requestAnswerWaitingTime = 8*45;
+            requestAnswerWaitingTime = 8*requestLifetime;
             secondRequestSent = false;
         }
         requestAnswerWaitingTime--;
@@ -131,10 +133,10 @@ public class SensorNode {
      */
     private void sendRequest(boolean isSecondRequest) {
         if (isSecondRequest) {
-            move(new Request(45, this, prevRequestedID));
+            move(new Request(requestLifetime, this, prevRequestedID));
         } else {
             int requestId = network.getEventID();
-            move(new Request(45, this, requestId));
+            move(new Request(requestLifetime, this, requestId));
             prevRequestedID = requestId;
         }
     }

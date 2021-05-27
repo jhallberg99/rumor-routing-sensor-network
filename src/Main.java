@@ -14,6 +14,8 @@ public class Main {
      * @param args String[]: text file to be read
      */
     public static void main(String[] args) {
+        int numSimulationSteps = 10000;
+        int communicationRadius = 15;
         if(args.length < 1) {
             System.out.println("Wrong usage. Give file as argument.");
             System.exit(1);
@@ -21,10 +23,10 @@ public class Main {
 
         try {
             Reader fileReader = new FileReader(args[0]);
-            Network network = new Network(fileReader, 15);
+            Network network = new Network(fileReader, communicationRadius);
             fileReader.close();
 
-            network.simulate(10000);
+            network.simulate(numSimulationSteps);
         }
         catch (IOException e) {
             System.out.println("File not found.");
